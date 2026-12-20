@@ -35,8 +35,8 @@ services:
   # Django Backend API
   backend:
     build:
-      context: ./BackEndApi
-      dockerfile: compose/production/django/Dockerfile
+      context: .
+      dockerfile: BackEndApi/compose/production/django/Dockerfile
     environment:
       POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
@@ -82,8 +82,8 @@ services:
   # Celery Worker for Background Tasks
   celery-worker:
     build:
-      context: ./BackEndApi
-      dockerfile: compose/production/django/Dockerfile
+      context: .
+      dockerfile: BackEndApi/compose/production/django/Dockerfile
     command: celery -A config.celery worker --loglevel=info
     environment:
       POSTGRES_HOST: postgres
@@ -109,8 +109,8 @@ services:
   # Celery Beat for Scheduled Tasks
   celery-beat:
     build:
-      context: ./BackEndApi
-      dockerfile: compose/production/django/Dockerfile
+      context: .
+      dockerfile: BackEndApi/compose/production/django/Dockerfile
     command: celery -A config.celery beat --loglevel=info --scheduler django_celery_beat.schedulers:DatabaseScheduler
     environment:
       POSTGRES_HOST: postgres
