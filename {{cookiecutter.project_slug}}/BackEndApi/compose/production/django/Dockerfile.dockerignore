@@ -1,0 +1,13 @@
+**
+!BackEndApi/
+!BackEndApi/requirements/**
+!BackEndApi/compose/**
+!BackEndApi/src/**
+!packages/
+!packages/pm-github/**
+**/.env*
+**/.git
+**/__pycache__
+**/*.pyc
+**/*.sqlite3
+**/node_modules

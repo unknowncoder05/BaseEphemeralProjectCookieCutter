@@ -8,8 +8,8 @@ services:
 
   django: &django
     build:
-      context: ./
-      dockerfile: ./compose/production/django/Dockerfile
+      context: ..
+      dockerfile: BackEndApi/compose/production/django/Dockerfile
     image: {{ cookiecutter.project_slug_dashed }}-backend-prod
     depends_on:
       - redis

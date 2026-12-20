@@ -654,8 +654,8 @@ services:
     memory: 1024
     order: 1
     build:
-      context: ./BackEndApi
-      dockerfile: compose/production/django/Dockerfile
+      context: .
+      dockerfile: BackEndApi/compose/production/django/Dockerfile
     port: 8000
     public: true
     route: /api
@@ -1206,8 +1206,8 @@ services:
     memory: 512
     order: 3
     build:
-      context: ./BackEndApi
-      dockerfile: compose/production/django/Dockerfile
+      context: .
+      dockerfile: BackEndApi/compose/production/django/Dockerfile
     command: ["celery", "-A", "config.celery", "worker", "--loglevel=info"]
     healthcheck:
       test: ["CMD-SHELL", "celery -A config.celery inspect ping --timeout 5"]
@@ -1399,8 +1399,8 @@ services:
     memory: 512
     order: 4
     build:
-      context: ./BackEndApi
-      dockerfile: compose/production/django/Dockerfile
+      context: .
+      dockerfile: BackEndApi/compose/production/django/Dockerfile
     command: ["celery", "-A", "config.celery", "beat", "--loglevel=info", "--scheduler", "django_celery_beat.schedulers:DatabaseScheduler"]
     healthcheck:
       test: ["CMD-SHELL", "kill -0 1"]
